@@ -1,0 +1,132 @@
+<!doctype html>
+{% extends 'base.html' %}
+
+{% block title %}Данные запроса{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <h1 class="my-4">Данные запроса</h1>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Форма авторизации</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('request_info') }}">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Имя пользователя</label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Пароль</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Войти</button>
+                </form>
+                
+                {% if form_submitted and form_data %}
+                <div class="alert alert-success mt-3">
+                    <h6 class="alert-heading">Данные из формы авторизации:</h6>
+                    <p class="mb-1"><strong>Имя пользователя:</strong> {{ form_data.username }}</p>
+                    <p class="mb-0"><strong>Пароль:</strong> {{ form_data.password }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">Параметры URL</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Полный URL:</strong> {{ request.url }}</p>
+                <p><strong>Путь:</strong> {{ request.path }}</p>
+                <p><strong>Параметры запроса (query string):</strong> {{ request.query_string.decode('utf-8') if request.query_string else '' }}</p>
+                
+                {% if request.args %}
+                <h6 class="mt-3">Разобранные параметры:</h6>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>Параметр</th>
+                                <th>Значение</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for key, value in request.args.items() %}
+                            <tr>
+                                <td>{{ key }}</td>
+                                <td>{{ value }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">Нет параметров запроса</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Заголовки запроса</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>Заголовок</th>
+                                <th>Значение</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for key, value in request.headers.items() %}
+                            <tr>
+                                <td>{{ key }}</td>
+                                <td>{{ value }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0">Cookie</h5>
+            </div>
+            <div class="card-body">
+                {% if request.cookies %}
+                <p class="text-info mb-3">Cookie созданы автоматически при загрузке страницы:</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>Имя</th>
+                                <th>Значение</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for key, value in request.cookies.items() %}
+                            <tr>
+                                <td>{{ key }}</td>
+                                <td>{{ value }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">Cookie не найдены</p>
+                {% endif %}
+            </div>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

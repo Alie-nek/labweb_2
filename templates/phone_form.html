@@ -1,0 +1,85 @@
+<!doctype html>
+{% extends 'base.html' %}
+
+{% block title %}Проверка номера телефона{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <h1 class="my-4">Проверка номера телефона</h1>
+        
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Введите номер телефона</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('phone_form') }}">
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Номер телефона</label>
+                        <input type="text" 
+                               class="form-control {% if error %}is-invalid{% endif %}" 
+                               id="phone" 
+                               name="phone" 
+                               value="{{ phone_value }}"
+                               placeholder="+7 (123) 456-75-90">
+                        
+                        {% if error %}
+                        <div class="invalid-feedback">
+                            {{ error }}
+                        </div>
+                        {% endif %}
+                        
+                        <div class="form-text">
+                            Допустимые символы: цифры, пробелы, круглые скобки, дефисы, точки, +<br>
+                            Примеры форматов:<br>
+                            • +7 (123) 456-75-90<br>
+                            • 8(123)4567590<br>
+                            • 123.456.75.90
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">Проверить</button>
+                </form>
+                
+                {% if formatted_phone %}
+                <div class="alert alert-success mt-4">
+                    <h6 class="alert-heading">Номер принят!</h6>
+                    <p class="mb-0">Отформатированный номер: <strong>{{ formatted_phone }}</strong></p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">Примеры допустимых форматов</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <ul class="list-group">
+                            <li class="list-group-item">+7 (123) 456-75-90</li>
+                            <li class="list-group-item">8 (123) 456-75-90</li>
+                            <li class="list-group-item">+7-123-456-75-90</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <ul class="list-group">
+                            <li class="list-group-item">8(123)4567590</li>
+                            <li class="list-group-item">123.456.75.90</li>
+                            <li class="list-group-item">123 456 75 90</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <ul class="list-group">
+                            <li class="list-group-item">+71234567590</li>
+                            <li class="list-group-item">81234567590</li>
+                            <li class="list-group-item">1234567590</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

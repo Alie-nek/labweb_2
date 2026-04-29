@@ -1,0 +1,54 @@
+<!doctype html>
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <h1 class="my-4">Лабораторная работа №2</h1>
+        
+        <div class="alert alert-info">
+            <h4 class="alert-heading">Задание:</h4>
+            <p>Разработайте веб-приложение с использованием фреймворка Flask.</p>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Задание 1: Данные запроса</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Страница отображает:</p>
+                        <ul>
+                            <li>Параметры URL</li>
+                            <li>Заголовки запроса</li>
+                            <li>Cookie</li>
+                            <li>Параметры формы (авторизация)</li>
+                        </ul>
+                        <a href="{{ url_for('request_info') }}" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Задание 2: Проверка телефона</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Форма для ввода номера телефона с валидацией:</p>
+                        <ul>
+                            <li>Проверка количества цифр (10-11)</li>
+                            <li>Проверка допустимых символов</li>
+                            <li>Форматирование в формат 8-***-***-**-**</li>
+                        </ul>
+                        <a href="{{ url_for('phone_form') }}" class="btn btn-success">Перейти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
